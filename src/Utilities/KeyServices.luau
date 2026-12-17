@@ -1,6 +1,6 @@
-local Enums = require("./Enums")
-local utilities = require("./")
-local services = require("./Services")
+local Enums = require("@root/Utilities/Enums")
+local utilities = require("@root/Utilities/Init")
+local services = require("@root/Utilities/Services")
 
 local KeyServiceModule = {}
 local PlatobootLibraries = nil

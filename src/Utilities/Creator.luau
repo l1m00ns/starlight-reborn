@@ -1,4 +1,4 @@
-local functions = require("./")
+local functions = require("@root/Utilities/Init")
 
 local Creator = {
 	ThemeRegistry = {},

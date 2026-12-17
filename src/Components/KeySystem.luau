@@ -1,9 +1,9 @@
-local services = require("../Utilities/Services")
-local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
-local Enums = require("../Utilities/Enums")
-local KeyServices = require("../Utilities/KeyServices")
-local ConfigLibrary = require("../Config")
+local services = require("@root/Utilities/Services")
+local Creator = require("@root/Utilities/Creator")
+local utilities = require("@root/Utilities/Init")
+local Enums = require("@root/Utilities/Enums")
+local KeyServices = require("@root/Utilities/KeyServices")
+local ConfigLibrary = require("@root/Config/Init")
 
 return function(
 	Config: {

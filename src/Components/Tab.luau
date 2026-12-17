@@ -1,8 +1,9 @@
 local binder = require("@packages/binder")
-local services = require("../Utilities/Services")
-local Creator = require("../Utilities/Creator")
-local Components = require("../Components")
-local Enums = require("../Utilities/Enums")
+local services = require("@root/Utilities/Services")
+local Creator = require("@root/Utilities/Creator")
+local Groupbox = require("@root/Components/ElementContainer/Groupbox")
+local Tabbox = require("@root/Components/Tabbox")
+local Enums = require("@root/Utilities/Enums")
 
 local TabModule = {
 	Window = nil,
@@ -284,7 +285,7 @@ function TabModule:New(Title: string)
 		GroupboxConfig.Column = GroupboxConfig.Column or Enums.GroupboxColumns.Left
 		local parent = (GroupboxConfig.Column == Enums.GroupboxColumns.Left) and Tab.Instances.Page.Columns.Left
 			or Tab.Instances.Page.Columns.Right
-		local box = Components.Groupbox(GroupboxConfig, Tab, parent, TabModule.Library)
+		local box = Groupbox(GroupboxConfig, Tab, parent, TabModule.Library)
 		table.insert(Tab.Boxes, box)
 		return box
 	end
@@ -297,7 +298,7 @@ function TabModule:New(Title: string)
 		TabboxConfig.Column = TabboxConfig.Column or Enums.GroupboxColumns.Left
 		local parent = (TabboxConfig.Column == Enums.GroupboxColumns.Left) and Tab.Instances.Page.Columns.Left
 			or Tab.Instances.Page.Columns.Right
-		local box = Components.Tabbox(TabboxConfig, Tab, parent, TabModule.Library)
+		local box = Tabbox(TabboxConfig, Tab, parent, TabModule.Library)
 		table.insert(Tab.Boxes, box)
 		return box
 	end

@@ -1,8 +1,8 @@
 local binder = require("@packages/binder")
-local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
-local services = require("../Utilities/Services")
-local Components = require("../Components")
+local Creator = require("@root/Utilities/Creator")
+local utilities = require("@root/Utilities/Init")
+local services = require("@root/Utilities/Services")
+local Tooltips = require("@root/Components/Tooltips")
 
 return function(
 	Config: {
@@ -354,7 +354,7 @@ return function(
 	end
 
 	if Config.Tooltip then
-		Tooltip = Components.Tooltips.AddTooltip(Input.Instance, Config.Tooltip)
+		Tooltip = Tooltips.AddTooltip(Input.Instance, Config.Tooltip)
 	end
 
 	function Input:Destroy()

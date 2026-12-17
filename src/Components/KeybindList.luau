@@ -1,8 +1,8 @@
-local services = require("../Utilities/Services")
-local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
-local Components = require("./")
-local KeybindMaps = require("../Utilities/KeybindMaps")
+local services = require("@root/Utilities/Services")
+local Creator = require("@root/Utilities/Creator")
+local utilities = require("@root/Utilities/Init")
+local Menu = require("@root/Components/Menu")
+local KeybindMaps = require("@root/Utilities/KeybindMaps")
 
 local module = {
 	IsBypassLibraryMinimized = true,
@@ -206,7 +206,7 @@ function module.Init(Library)
 	end)
 
 	utilities:MakeDraggable(module.Instance.Topbar, module.Instance)
-	Components.Menu.Update(module)
+	Menu.Update(module)
 	module:Update()
 end
 

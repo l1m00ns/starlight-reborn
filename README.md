@@ -57,6 +57,25 @@ A Rokit project made with modular Luau scripts, compiled for usage with Darklua 
 
 ## Installation and Usage
 
+### Load from GitHub (executor)
+
+```luau
+local Starlight = loadstring(game:HttpGet("https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/loader.luau"))()
+```
+
+The loader downloads and runs the compiled bundle from GitHub:
+
+- Loader: https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/loader.luau
+- Bundle: https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/dist/Starlight.Interface.Suite.luau
+
+You can also load the bundle directly:
+
+```luau
+local Starlight = loadstring(game:HttpGet("https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/dist/Starlight.Interface.Suite.luau"))()
+```
+
+### Build from source
+
 See [Getting Started](docs/Getting-Started.md) for requirements, build steps, and loading.
 
 ```bash
@@ -72,7 +91,7 @@ The compiled bundle is written to `dist/Starlight.Interface.Suite.luau`.
 ## Quick Example
 
 ```luau
-local Starlight = loadstring(readfile("Starlight.Interface.Suite.luau"))()
+local Starlight = loadstring(game:HttpGet("https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/loader.luau"))()
 
 Starlight:Initialise(92936499827985)
 
@@ -116,7 +135,7 @@ More examples: [API Reference](docs/API.md), [Elements](docs/Elements.md), [Comp
 
 The documentation lives in this repository under [`docs/`](docs/README.md):
 
-- [Getting Started](docs/Getting-Started.md): install, build, load, and first window
+- [Getting Started](docs/Getting-Started.md): GitHub loader, build, load, and first window
 - [API Reference](docs/API.md): `Starlight` methods, properties, enums
 - [Elements](docs/Elements.md): every element and its config
 - [Components](docs/Components.md): windows, tabs, groupboxes, tabboxes, modals, sub-windows, key systems, notifications

@@ -1,6 +1,7 @@
-local Components = require("../../Components")
-local Creator = require("../../Utilities/Creator")
-local services = require("../../Utilities/Services")
+local ElementContainer = require("@root/Components/ElementContainer/Base")
+local DependencyBoxModule = require("@root/Components/ElementContainer/DependencyBox")
+local Creator = require("@root/Utilities/Creator")
+local services = require("@root/Utilities/Services")
 
 return function(Title: string, Tabbox, Library)
 	local New = function(Class, Properties, Children)
@@ -13,7 +14,7 @@ return function(Title: string, Tabbox, Library)
 		ElementContainer = nil,
 		Elements = {},
 		Library = Library,
-	}, Components.ElementContainer)
+	}, ElementContainer)
 
 	local ZIndex = Library.Windows.MainWindow and Library.Windows.MainWindow.Instance.ZIndex or 0
 
@@ -110,6 +111,13 @@ return function(Title: string, Tabbox, Library)
 		Tab.Instances.Page.Name = "Tab_" .. newTitle
 		Tab.Instances.Navigator.Name = "Tab_" .. newTitle
 		Tab.Instances.Navigator.Text = newTitle
+	end
+
+	function Tab:CreateDependencyBox(state, autoUpdate)
+		local DependencyBox = DependencyBoxModule(state, autoUpdate, Library)
+		DependencyBox.Instance.Parent = Tab.ElementContainer
+		table.insert(Tab.Elements, DependencyBox)
+		return DependencyBox
 	end
 
 	return Tab

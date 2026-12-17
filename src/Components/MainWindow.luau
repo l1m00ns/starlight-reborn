@@ -1,9 +1,11 @@
 local binder = require("@packages/binder")
-local services = require("../Utilities/Services")
-local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
-local ImageParser = require("../Utilities/ImageParser")
-local Components = require("./")
+local services = require("@root/Utilities/Services")
+local Creator = require("@root/Utilities/Creator")
+local utilities = require("@root/Utilities/Init")
+local ImageParser = require("@root/Utilities/ImageParser")
+local Menu = require("@root/Components/Menu")
+local Tab = require("@root/Components/Tab")
+local Modal = require("@root/Components/Modal")
 
 return function(
 	Config: {
@@ -396,24 +398,24 @@ return function(
 			task.wait(1)
 			debounce = false
 		end
-		if Components.Menu and Components.Menu.Refresh then
-			Components.Menu.Refresh()
+		if Menu and Menu.Refresh then
+			Menu.Refresh()
 		end
 	end
 
-	Window.TabModule = Components.Tab.Init(Window, Library)
+	Window.TabModule = Tab.Init(Window, Library)
 	function Window:CreateTab(Title: string | { [any]: string })
 		if typeof(Title) ~= "string" then
 			Title = Title[1] or ""
 		end
 
-		local tab = Components.Tab:New(Title)
+		local tab = Tab:New(Title)
 		table.insert(Window.Tabs, tab)
 		if #Window.Tabs == 1 then
 			task.defer(function()
 				task.wait()
 				if Window.Tabs[1] == tab then
-					Components.Tab:SelectTab(tab)
+					Tab:SelectTab(tab)
 				end
 			end)
 		end
@@ -454,7 +456,7 @@ return function(
 			}
 		end
 
-		return Components.Modal(ModalConfig, WindowInstance.ModalHolder, Library)
+		return Modal(ModalConfig, WindowInstance.ModalHolder, Library)
 	end
 
 	local function UpdateWindowZIndex()

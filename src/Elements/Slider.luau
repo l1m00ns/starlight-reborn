@@ -1,7 +1,7 @@
 local binder = require("@packages/binder")
-local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
-local services = require("../Utilities/Services")
+local Creator = require("@root/Utilities/Creator")
+local utilities = require("@root/Utilities/Init")
+local services = require("@root/Utilities/Services")
 
 return function(
 	Config: {

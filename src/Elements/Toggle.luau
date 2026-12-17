@@ -1,8 +1,9 @@
 local binder = require("@packages/binder")
-local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
-local Components = require("../Components")
-local Elements = require(".")
+local Creator = require("@root/Utilities/Creator")
+local utilities = require("@root/Utilities/Init")
+local Tooltips = require("@root/Components/Tooltips")
+local Keybind = require("@root/Elements/Keybind")
+local ColorPicker = require("@root/Elements/ColorPicker")
 
 return function(
 	Config: {
@@ -249,7 +250,7 @@ return function(
 	end)
 
 	-- tooltip
-	Tooltip = Components.Tooltips.AddTooltip(Toggle.Instance, Toggle.Config.Tooltip)
+	Tooltip = Tooltips.AddTooltip(Toggle.Instance, Toggle.Config.Tooltip)
 
 	local zindexupd = Creator:AddSignal(
 		Library.Windows.MainWindow.Instance:GetPropertyChangedSignal("ZIndex"),
@@ -272,15 +273,15 @@ return function(
 
 	-- sub elements
 	function Toggle:CreateKeybind(...)
-		return Elements.Keybind(..., Container, Library)
+		return Keybind(..., Container, Library)
 	end
 
 	function Toggle:CreateInputBind(...)
-		return Elements.Keybind(..., Container, Library)
+		return Keybind(..., Container, Library)
 	end
 
 	function Toggle:CreateColorPicker(...)
-		return Elements.ColorPicker(..., Container, Library)
+		return ColorPicker(..., Container, Library)
 	end
 
 	return Toggle

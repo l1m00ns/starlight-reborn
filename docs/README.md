@@ -4,6 +4,15 @@ Welcome to the documentation for **Starlight Reborn**, a maintained continuation
 
 Repository: https://github.com/l1m00ns/starlight-reborn
 
+## Quick Load (GitHub)
+
+```luau
+local Starlight = loadstring(game:HttpGet("https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/loader.luau"))()
+```
+
+- Loader URL: https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/loader.luau
+- Bundle URL: https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/dist/Starlight.Interface.Suite.luau
+
 ## Guides
 
 | Page | What it covers |
@@ -27,7 +36,7 @@ Repository: https://github.com/l1m00ns/starlight-reborn
 ## Minimal Example
 
 ```luau
-local Starlight = loadstring(readfile("Starlight.Interface.Suite.luau"))()
+local Starlight = loadstring(game:HttpGet("https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/loader.luau"))()
 
 Starlight:Initialise(92936499827985)
 

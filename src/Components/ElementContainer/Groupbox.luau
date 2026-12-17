@@ -1,7 +1,8 @@
-local Components = require("../../Components")
-local Creator = require("../../Utilities/Creator")
-local imageparser = require("../../Utilities/ImageParser")
-local Enums = require("../../Utilities/Enums")
+local ElementContainer = require("@root/Components/ElementContainer/Base")
+local DependencyBoxModule = require("@root/Components/ElementContainer/DependencyBox")
+local Creator = require("@root/Utilities/Creator")
+local imageparser = require("@root/Utilities/ImageParser")
+local Enums = require("@root/Utilities/Enums")
 
 return function(
 	GroupboxConfig: {
@@ -26,7 +27,7 @@ return function(
 		ElementContainer = nil,
 		Elements = {},
 		Library = Library,
-	}, Components.ElementContainer)
+	}, ElementContainer)
 
 	local BaseZIndex = Library.Windows.MainWindow and Library.Windows.MainWindow.Instance.ZIndex or 0
 	local IconImage = imageparser.GetAsset(GroupboxConfig.Icon)
@@ -148,6 +149,13 @@ return function(
 		Groupbox.Instance.Header.Icon.Visible = NewGroupboxConfig.Icon ~= nil
 		Groupbox.Instance.Header.UIPadding.PaddingLeft = UDim.new(0, NewGroupboxConfig.Icon == nil and 6 or 27)
 		Groupbox.Instance.Name = "Groupbox_" .. tostring(NewGroupboxConfig.Title or "")
+	end
+
+	function Groupbox:CreateDependencyBox(state, autoUpdate)
+		local DependencyBox = DependencyBoxModule(state, autoUpdate, Library)
+		DependencyBox.Instance.Parent = Groupbox.ElementContainer
+		table.insert(Groupbox.Elements, DependencyBox)
+		return DependencyBox
 	end
 
 	if Library.Windows.MainWindow then

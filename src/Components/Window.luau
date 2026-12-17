@@ -1,10 +1,10 @@
 local binder = require("@packages/binder")
-local services = require("../Utilities/Services")
-local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
-local ImageParser = require("../Utilities/ImageParser")
-local Enums = require("../Utilities/Enums")
-local Components = require("./")
+local services = require("@root/Utilities/Services")
+local Creator = require("@root/Utilities/Creator")
+local utilities = require("@root/Utilities/Init")
+local ImageParser = require("@root/Utilities/ImageParser")
+local Enums = require("@root/Utilities/Enums")
+local Menu = require("@root/Components/Menu")
 
 return function(
 	Config: {
@@ -399,8 +399,8 @@ return function(
 				task.wait(1)
 				debounce = false
 			end
-			if Components.Menu and Components.Menu.Refresh then
-				Components.Menu.Refresh()
+			if Menu and Menu.Refresh then
+				Menu.Refresh()
 			end
 		end
 
@@ -662,8 +662,8 @@ return function(
 				task.wait(1)
 				debounce = false
 			end
-			if Components.Menu and Components.Menu.Refresh then
-				Components.Menu.Refresh()
+			if Menu and Menu.Refresh then
+				Menu.Refresh()
 			end
 		end
 
@@ -934,8 +934,8 @@ return function(
 				task.wait(1)
 				debounce = false
 			end
-			if Components.Menu and Components.Menu.Refresh then
-				Components.Menu.Refresh()
+			if Menu and Menu.Refresh then
+				Menu.Refresh()
 			end
 		end
 

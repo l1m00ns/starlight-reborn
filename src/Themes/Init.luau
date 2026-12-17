@@ -1,19 +1,103 @@
 local customthemelist = {}
 
+local BuiltinThemes = {
+	BBot = function()
+		return require("@self/BBot")
+	end,
+	["Catppuccin Mocha"] = function()
+		return require("@self/Catppuccin Mocha")
+	end,
+	["Catpuccin Frappe"] = function()
+		return require("@self/Catpuccin Frappe")
+	end,
+	["Catpuccin Latte"] = function()
+		return require("@self/Catpuccin Latte")
+	end,
+	["Catpuccin Macchiato"] = function()
+		return require("@self/Catpuccin Macchiato")
+	end,
+	Crimson = function()
+		return require("@self/Crimson")
+	end,
+	Cyberpunk = function()
+		return require("@self/Cyberpunk")
+	end,
+	["Dark (Default)"] = function()
+		return require("@self/Dark (Default)")
+	end,
+	Evergreen = function()
+		return require("@self/Evergreen")
+	end,
+	Fatality = function()
+		return require("@self/Fatality")
+	end,
+	Glacier = function()
+		return require("@self/Glacier")
+	end,
+	["Hollywood Fluent"] = function()
+		return require("@self/Hollywood Fluent")
+	end,
+	Light = function()
+		return require("@self/Light")
+	end,
+	Luna = function()
+		return require("@self/Luna")
+	end,
+	Matcha = function()
+		return require("@self/Matcha")
+	end,
+	Nebula = function()
+		return require("@self/Nebula")
+	end,
+	Neo = function()
+		return require("@self/Neo")
+	end,
+	Pacific = function()
+		return require("@self/Pacific")
+	end,
+	Quartz = function()
+		return require("@self/Quartz")
+	end,
+	Sorbet = function()
+		return require("@self/Sorbet")
+	end,
+	["Starlight Gen1"] = function()
+		return require("@self/Starlight Gen1")
+	end,
+	["Tokyo Night"] = function()
+		return require("@self/Tokyo Night")
+	end,
+	Ubuntu = function()
+		return require("@self/Ubuntu")
+	end,
+	Vaporwave = function()
+		return require("@self/Vaporwave")
+	end,
+	Warmstone = function()
+		return require("@self/Warmstone")
+	end,
+}
+
+local Loaded = {}
+
 return setmetatable({
 	ADD_NEW_THEME = function(name, themetable)
 		customthemelist[name] = themetable
 	end,
 }, {
-	__index = function(table, key)
-		local themetoreturn = nil
-		local success, _ = pcall(function()
-			themetoreturn = require(`@self/{key}`)
-		end)
-		if not success then
-			themetoreturn = customthemelist[key]
+	__index = function(_, key)
+		if Loaded[key] ~= nil then
+			return Loaded[key]
 		end
-		return themetoreturn
+		local Loader = BuiltinThemes[key]
+		if Loader then
+			local success, result = pcall(Loader)
+			if success then
+				Loaded[key] = result
+				return result
+			end
+		end
+		return customthemelist[key]
 	end,
 })
 

@@ -1,5 +1,5 @@
-local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
+local Creator = require("@root/Utilities/Creator")
+local utilities = require("@root/Utilities/Init")
 
 return function(
 	ModalConfig: {

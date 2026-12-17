@@ -15,7 +15,8 @@ src/wally.lock
 
 # project generated folders
 node_modules
-dist
+dist/*
+!dist/Starlight.Interface.Suite.luau
 
 #backups
 .git - Copy/

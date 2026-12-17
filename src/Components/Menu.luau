@@ -1,5 +1,5 @@
-local Creator = require("../Utilities/Creator")
-local imageparser = require("../Utilities/ImageParser")
+local Creator = require("@root/Utilities/Creator")
+local imageparser = require("@root/Utilities/ImageParser")
 
 local MenuModule = {
 	Library = nil,

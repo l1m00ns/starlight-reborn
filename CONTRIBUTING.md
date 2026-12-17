@@ -70,7 +70,7 @@ You may now begin editing the code.
 | `assets/` | Repository-managed visual assets. |
 | `.github/` | GitHub configuration. |
 
-Folders and files such as `dist/`, `node_modules/`, `sourcemap.json`, `pnpm-lock.yaml`, and `.vscode` are generated locally and ignored by Git. Do not commit them.
+Folders and files such as `node_modules/`, `sourcemap.json`, `pnpm-lock.yaml`, and `.vscode` are generated locally and ignored by Git. Do not commit them. `dist/Starlight.Interface.Suite.luau` is the only committed build file, because the GitHub loader downloads it. Rebuild and commit it when you change `src/`.
 
 ## Coding and Documentation Conventions
 

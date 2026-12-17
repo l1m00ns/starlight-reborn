@@ -1,4 +1,4 @@
-local functionLibrary = require("../Utilities")
+local functionLibrary = require("@root/Utilities/Init")
 
 local CustomImageManager = {
 	Library = nil,

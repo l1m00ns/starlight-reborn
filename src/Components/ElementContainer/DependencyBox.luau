@@ -1,6 +1,6 @@
-local Components = require("../../Components")
+local ElementContainer = require("@root/Components/ElementContainer/Base")
 local binder = require("@packages/binder")
-local Creator = require("../../Utilities/Creator")
+local Creator = require("@root/Utilities/Creator")
 
 return function(state: { Value: boolean } | boolean | (() -> boolean), autoUpdate: boolean?, Library, Parent: Instance?)
 	local New = function(Class, Properties, Children)
@@ -13,7 +13,7 @@ return function(state: { Value: boolean } | boolean | (() -> boolean), autoUpdat
 		ElementContainer = nil,
 		Elements = {},
 		Library = Library,
-	}, Components.ElementContainer)
+	}, ElementContainer)
 
 	DependencyBox.Instance = New("Frame", {
 		Name = "DependencyBox",

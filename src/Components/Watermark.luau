@@ -1,7 +1,7 @@
-local services = require("../Utilities/Services")
-local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
-local imageparser = require("../Utilities/ImageParser")
+local services = require("@root/Utilities/Services")
+local Creator = require("@root/Utilities/Creator")
+local utilities = require("@root/Utilities/Init")
+local imageparser = require("@root/Utilities/ImageParser")
 
 return function(Library)
 	pcall(function()

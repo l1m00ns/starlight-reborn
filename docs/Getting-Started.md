@@ -49,26 +49,43 @@ The development bundle is written to `dist/main.luau`. The `pnpm dev-server` com
 
 ## Loading the Library
 
-Load the compiled bundle with your executor. The file must be available to your script, for example with `readfile` or with `game:HttpGet` from a URL where you host the build:
+### GitHub loader (recommended)
+
+The repository contains a ready-to-use loader. Add this line to your script:
+
+```luau
+local Starlight = loadstring(game:HttpGet("https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/loader.luau"))()
+```
+
+The loader downloads the prebuilt bundle from GitHub and returns the `Starlight` library.
+
+You can also load the compiled bundle directly:
+
+```luau
+local Starlight = loadstring(game:HttpGet("https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/dist/Starlight.Interface.Suite.luau"))()
+```
+
+URLs:
+
+- Loader: https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/loader.luau
+- Bundle: https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/dist/Starlight.Interface.Suite.luau
+
+### Local file
+
+If you built the library yourself, load the local bundle with `readfile`:
 
 ```luau
 local Starlight = loadstring(readfile("Starlight.Interface.Suite.luau"))()
 ```
 
-or, from your own hosted copy:
-
-```luau
-local Starlight = loadstring(game:HttpGet("https://example.com/Starlight.Interface.Suite.luau"))()
-```
-
-> Starlight Reborn does not host a prebuilt bundle. Build the library and host `dist/Starlight.Interface.Suite.luau` yourself, or distribute it with your script.
+> After you change files in `src/`, rebuild the bundle (`pnpm build`) and commit the updated `dist/Starlight.Interface.Suite.luau` so the GitHub loader serves the new version.
 
 ## First Window
 
 Call `Initialise` before creating windows. If you use a key system, call `AddKeySystem` before `Initialise`.
 
 ```luau
-local Starlight = loadstring(readfile("Starlight.Interface.Suite.luau"))()
+local Starlight = loadstring(game:HttpGet("https://raw.githubusercontent.com/l1m00ns/starlight-reborn/main/loader.luau"))()
 
 Starlight:Initialise(92936499827985)
 

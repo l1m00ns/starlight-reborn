@@ -1,5 +1,5 @@
 local binder = require("@packages/binder")
-local Creator = require("../Utilities/Creator")
+local Creator = require("@root/Utilities/Creator")
 
 return function(
 	Config: string | {

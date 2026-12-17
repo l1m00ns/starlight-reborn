@@ -1,7 +1,7 @@
 local binder = require("@packages/binder")
-local Components = require("../Components")
-local Creator = require("../Utilities/Creator")
-local Enums = require("../Utilities/Enums")
+local TabboxPage = require("@root/Components/ElementContainer/TabboxPage")
+local Creator = require("@root/Utilities/Creator")
+local Enums = require("@root/Utilities/Enums")
 
 return function(
 	TabboxConfig: {
@@ -162,7 +162,7 @@ return function(
 	Tabbox.UpdateSize()
 
 	function Tabbox:CreateTab(TabTitle, exists: boolean?)
-		local tab = Components.TabboxPage(TabTitle, Tabbox, Library)
+		local tab = TabboxPage(TabTitle, Tabbox, Library)
 		table.insert(Tabbox.Tabs, tab)
 		tab.Instances.Navigator.LayoutOrder = #Tabbox.Tabs
 		if Tabbox.SelectedTab == nil and #Tabbox.Tabs == 1 then
@@ -172,7 +172,7 @@ return function(
 	end
 
 	for _, TabTitle in ipairs(TabboxConfig.Tabs) do
-		local tab = Components.TabboxPage(TabTitle, Tabbox, Library)
+		local tab = TabboxPage(TabTitle, Tabbox, Library)
 		table.insert(Tabbox.Tabs, tab)
 		tab.Instances.Navigator.LayoutOrder = #Tabbox.Tabs
 	end

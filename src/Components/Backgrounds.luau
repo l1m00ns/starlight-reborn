@@ -1,6 +1,6 @@
-local services = require("../Utilities/Services")
-local Creator = require("../Utilities/Creator")
-local imageparser = require("../Utilities/ImageParser")
+local services = require("@root/Utilities/Services")
+local Creator = require("@root/Utilities/Creator")
+local imageparser = require("@root/Utilities/ImageParser")
 
 return function(GUI: ScreenGui, Library)
 	local Holder = Creator:New("Folder", {

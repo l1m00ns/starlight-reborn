@@ -1,10 +1,11 @@
 local binder = require("@packages/binder")
-local Creator = require("../Utilities/Creator")
-local utilities = require("../Utilities")
-local services = require("../Utilities/Services")
-local Enums = require("../Utilities/Enums")
-local KeybindMaps = require("../Utilities/KeybindMaps")
-local Components = require("../Components")
+local Creator = require("@root/Utilities/Creator")
+local utilities = require("@root/Utilities/Init")
+local services = require("@root/Utilities/Services")
+local Enums = require("@root/Utilities/Enums")
+local KeybindMaps = require("@root/Utilities/KeybindMaps")
+local Tooltips = require("@root/Components/Tooltips")
+local KeybindList = require("@root/Components/KeybindList")
 
 return function(
 	Config: {
@@ -127,8 +128,8 @@ return function(
 			Mode = Mode,
 			Active = Active,
 		}
-		if Components.KeybindList and Components.KeybindList.Instance then
-			Components.KeybindList:Update()
+		if KeybindList and KeybindList.Instance then
+			KeybindList:Update()
 		end
 	end
 
@@ -366,7 +367,7 @@ return function(
 	end
 
 	if Config.Tooltip then
-		Tooltip = Components.Tooltips.AddTooltip(KeybindInstance, Config.Tooltip)
+		Tooltip = Tooltips.AddTooltip(KeybindInstance, Config.Tooltip)
 	end
 
 	UpdateVisuals()
@@ -399,8 +400,8 @@ return function(
 			Tooltip = nil
 		end
 		KeybindInstance:Destroy()
-		if Components.KeybindList and Components.KeybindList.Instance then
-			Components.KeybindList:Update()
+		if KeybindList and KeybindList.Instance then
+			KeybindList:Update()
 		end
 		Keybind = nil
 	end

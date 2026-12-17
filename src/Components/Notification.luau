@@ -1,6 +1,6 @@
-local services = require("../Utilities/Services")
-local Creator = require("../Utilities/Creator")
-local ImageParser = require("../Utilities/ImageParser")
+local services = require("@root/Utilities/Services")
+local Creator = require("@root/Utilities/Creator")
+local ImageParser = require("@root/Utilities/ImageParser")
 
 local module = {}
 local NotificationCount = 0
