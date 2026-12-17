@@ -1,0 +1,35 @@
+{
+  "name": "starlight-reborn",
+  "version": "2.0.0",
+  "description": "Starlight Reborn - a maintained continuation of the Starlight Interface Suite",
+  "main": "src/Init.luau",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/l1m00ns/starlight-reborn.git"
+  },
+  "homepage": "https://github.com/l1m00ns/starlight-reborn#readme",
+  "bugs": {
+    "url": "https://github.com/l1m00ns/starlight-reborn/issues"
+  },
+  "scripts": {
+    "dev-bundle": "lune run build/init.development.luau",
+    "serve": "python -m http.server 8642",
+    "dev-server": "concurrently \"pnpm dev-bundle\" \"pnpm serve\" \"chokidar \\\"src/**/*.luau\\\" -c \\\"pnpm dev-bundle\\\"\"",
+
+    "buildmodel": "mkdirp dist && rojo build build.project.json -o dist/Starlight.Interface.Suite.rbxm",
+    "bundle": "lune run build && del dist\\main.luau 2>nul",
+    "build": "pnpm buildmodel && pnpm bundle"
+  },
+  "keywords": [],
+  "author": "l1m00ns",
+  "contributors": [
+    "Nebula Softworks"
+  ],
+  "license": "CC-BY-NC 4.0",
+  "packageManager": "pnpm@10.15.1",
+  "devDependencies": {
+    "chokidar-cli": "^3.0.0",
+    "concurrently": "^9.2.1",
+    "mkdirp": "^3.0.1"
+  }
+}
